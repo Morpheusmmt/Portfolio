@@ -1,35 +1,28 @@
-# Portfólio - Maida Martins 💻  
+# Portfólio · Maida Martins
 
-Este é o meu portfólio pessoal, onde apresento meus projetos, habilidades e formas de contato. Desenvolvi utilizando *React, Vite e Tailwind CSS*, garantindo um design moderno e responsivo.
+Site pessoal: analista de dados no varejo, migrando para engenharia de dados.
 
-## 🚀 Tecnologias Utilizadas  
-- *Framework:* React + Vite  
-- *Linguagem:* TypeScript  
-- *Estilização:* Tailwind CSS  
-- *Deploy:* Vercel
+🔗 [meu-portfolio-nine-virid.vercel.app](https://meu-portfolio-nine-virid.vercel.app)
 
-## 🌐 Acesse o Projeto  
-🔗 [https://meu-portfolio-nine-virid.vercel.app](https://meu-portfolio-nine-virid.vercel.app)  
+## O que tem no site
 
-## ⚡ Como Rodar Localmente  
-Se quiser testar o projeto na sua máquina:  
+- Gráfico de estoque de um item ao longo de 30 dias, mostrando ruptura e reposição
+- O que eu faço no trabalho (Oracle, Power BI, ruptura e excesso de estoque)
+- Projetos: Nexus Retail Analytics, análise de sentimentos, API de dados climáticos e os que estão em construção
+- Trajetória, ferramentas e contato
+- Versões em português e inglês (botão no topo)
 
-1. *Clone o repositório*  
-   ```sh
-   git clone https://github.com/morpheusmmt/portfolio.git
-   cd portfolio
+## Tecnologias
 
-2. Instale as dependências
+React, TypeScript, Vite e CSS próprio. Deploy na Vercel.
 
+## Rodar localmente
+
+```sh
+git clone https://github.com/Morpheusmmt/Portfolio.git
+cd Portfolio
 npm install
+npx vite
+```
 
-
-3. Inicie o servidor de desenvolvimento
-
-npm run dev
-
-
-
-Agora, o projeto estará rodando localmente🚀
-
-📌 Feito com dedicação e café ☕
+Os textos ficam todos em `client/src/content.ts`: para atualizar um projeto ou a trajetória, basta editar esse arquivo.
