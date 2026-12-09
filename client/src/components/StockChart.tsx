@@ -52,7 +52,7 @@ export default function StockChart({ lang }: { lang: Lang }) {
         />
 
         <line className="safety" x1={PAD.left} x2={W - PAD.right} y1={y(SAFETY)} y2={y(SAFETY)} />
-        <text className="safety-label" x={W - PAD.right} y={y(SAFETY) - 8} textAnchor="end">
+        <text className="safety-label" x={PAD.left + 6} y={y(SAFETY) + 16} textAnchor="start">
           {t.safety}
         </text>
 

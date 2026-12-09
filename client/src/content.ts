@@ -14,7 +14,7 @@ type Project = {
 type Step = { when: string; title: string; place: string };
 
 type Content = {
-  nav: { work: string; projects: string; path: string; contact: string; switchTo: string };
+  nav: { about: string; work: string; projects: string; path: string; contact: string; switchTo: string };
   hero: {
     title: string;
     lead: string;
@@ -26,6 +26,7 @@ type Content = {
     restock: string;
     days: string;
   };
+  about: { title: string; paragraphs: string[]; offTitle: string; off: string[] };
   work: { title: string; items: { title: string; text: string }[] };
   sql: { caption: string };
   projects: { title: string; intro: string; code: string; building: string; list: Project[] };
@@ -41,33 +42,51 @@ const raw = (name: string, file: string) =>
 
 export const content: Record<Lang, Content> = {
   pt: {
-    nav: { work: "O que eu faço", projects: "Projetos", path: "Trajetória", contact: "Contato", switchTo: "English" },
+    nav: { about: "Sobre mim", work: "O que eu faço", projects: "Projetos", path: "Trajetória", contact: "Contato", switchTo: "English" },
     hero: {
       title: "Dados que mantêm a prateleira cheia.",
       lead:
-        "Sou Maida Martins, analista de dados numa rede de supermercados em Fortaleza. Escrevo SQL no Oracle, monto painéis no Power BI e estou me tornando engenheira de dados.",
+        "Sou Maida Martins, analista de dados numa rede de supermercados em Fortaleza. Crio e otimizo views no Oracle, monto painéis no Power BI e estou me tornando engenheira de dados.",
       cta: "Ver projetos",
-      chartTitle: "Estoque de um item ao longo de 30 dias",
+      chartTitle: "Exemplo ilustrativo: estoque de um item ao longo de 30 dias",
       stock: "Estoque",
       safety: "Estoque de segurança",
       rupture: "Ruptura",
       restock: "Reposição",
       days: "dias",
     },
+    about: {
+      title: "Sobre mim",
+      paragraphs: [
+        "Comecei pela infraestrutura: fiz o técnico em Redes e meu primeiro estágio foi em administração de sistemas. Foi ali, mexendo no banco de dados do ERP, que eu descobri do que mais gosto: entender como os dados estão organizados e fazer eles responderem perguntas.",
+        "Hoje sou analista de dados e quero seguir para engenharia de dados ou banco de dados. Aprendo melhor fazendo, então cada dúvida do trabalho vira estudo, e cada estudo vira um projeto aberto aqui.",
+      ],
+      offTitle: "Fora do trabalho",
+      off: [
+        "Leio história e filosofia; a meta para 2027 é um livro por mês",
+        "Tenho um clube de cinema com amigas, com notas e ranking",
+        "Estou estudando inglês",
+        "Moro em Fortaleza",
+      ],
+    },
     work: {
       title: "O que eu faço",
       items: [
         {
-          title: "Consultas e views no Oracle",
-          text: "Crio e otimizo views sobre o ERP TOTVS RMS para estoque, compras, vendas e reposição.",
+          title: "Crio views no Oracle",
+          text: "Escrevo as views sobre o ERP TOTVS RMS que alimentam relatórios e painéis de estoque, compras, vendas e reposição.",
         },
         {
-          title: "Painéis no Power BI",
-          text: "Modelo os dados e entrego painéis de estoque e ruptura que as lojas e o time de compras usam no dia a dia.",
+          title: "Corrijo e acelero views",
+          text: "Encontro o erro de views que trazem dados errados e reescrevo as lentas para rodarem em menos tempo.",
         },
         {
-          title: "Ruptura e excesso de estoque",
-          text: "Encontro itens perto de faltar na gôndola e itens parados, e sugiro ajustes no estoque de cada loja.",
+          title: "Monto painéis no Power BI",
+          text: "Modelo os dados, escrevo as medidas em DAX e entrego painéis que as lojas e o time de compras usam no dia a dia.",
+        },
+        {
+          title: "Analiso estoque, compras e vendas",
+          text: "Acompanho ruptura e excesso de estoque e faço estudos para ajustar o estoque de cada loja.",
         },
       ],
     },
@@ -155,33 +174,51 @@ export const content: Record<Lang, Content> = {
     footer: "Maida Martins, Fortaleza",
   },
   en: {
-    nav: { work: "What I do", projects: "Projects", path: "Path", contact: "Contact", switchTo: "Português" },
+    nav: { about: "About me", work: "What I do", projects: "Projects", path: "Path", contact: "Contact", switchTo: "Português" },
     hero: {
       title: "Data that keeps the shelves stocked.",
       lead:
-        "I'm Maida Martins, a data analyst at a supermarket chain in Fortaleza, Brazil. I write Oracle SQL, build Power BI dashboards and I'm growing into data engineering.",
+        "I'm Maida Martins, a data analyst at a supermarket chain in Fortaleza, Brazil. I build and tune Oracle views, create Power BI dashboards and I'm growing into data engineering.",
       cta: "See projects",
-      chartTitle: "Stock of one item over 30 days",
+      chartTitle: "Illustrative example: stock of one item over 30 days",
       stock: "Stock",
       safety: "Safety stock",
       rupture: "Stock-out",
       restock: "Restock",
       days: "days",
     },
+    about: {
+      title: "About me",
+      paragraphs: [
+        "I started on the infrastructure side: a technical degree in computer networks and a first internship in systems administration. That's where, working with the ERP's database, I found what I enjoy most: understanding how data is organized and making it answer questions.",
+        "Today I'm a data analyst heading toward data engineering or database work. I learn best by doing, so every question at work becomes study, and every study becomes an open project here.",
+      ],
+      offTitle: "Outside work",
+      off: [
+        "I read history and philosophy; my goal for 2027 is one book a month",
+        "I run a film club with friends, with scores and rankings",
+        "I'm studying English",
+        "I live in Fortaleza, Brazil",
+      ],
+    },
     work: {
       title: "What I do",
       items: [
         {
-          title: "Oracle queries and views",
-          text: "I build and tune views on top of the TOTVS RMS ERP for inventory, purchasing, sales and replenishment.",
+          title: "Build Oracle views",
+          text: "I write the views on top of the TOTVS RMS ERP that feed inventory, purchasing, sales and replenishment reports and dashboards.",
         },
         {
-          title: "Power BI dashboards",
-          text: "I model the data and ship inventory and stock-out dashboards that stores and buyers use every day.",
+          title: "Fix and speed up views",
+          text: "I track down views that return wrong data and rewrite slow ones so they run faster.",
         },
         {
-          title: "Stock-outs and overstock",
-          text: "I find items about to run out on the shelf and items that sit still, and suggest stock adjustments per store.",
+          title: "Create Power BI dashboards",
+          text: "I model the data, write the DAX measures and ship dashboards that stores and buyers use every day.",
+        },
+        {
+          title: "Analyze inventory, purchasing and sales",
+          text: "I monitor stock-outs and overstock and run studies to adjust stock levels for each store.",
         },
       ],
     },

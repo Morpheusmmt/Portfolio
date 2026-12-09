@@ -271,6 +271,36 @@ h3 {
   margin: -1rem 0 2.5rem;
 }
 
+/* Sobre mim */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.about-text p {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  max-width: var(--measure);
+  margin: 0 0 1.25rem;
+}
+.about-off {
+  border-left: 3px solid var(--stock);
+  padding-left: 1.5rem;
+}
+.about-off h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.about-off ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+}
+
 /* O que eu faço */
 .work {
   display: grid;
@@ -281,7 +311,7 @@ h3 {
 .work-list {
   margin: 0;
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 .work-list dt,
 .stack dt {
@@ -468,6 +498,7 @@ h3 {
 /* Telas menores */
 @media (max-width: 900px) {
   .hero,
+  .about-grid,
   .work,
   .split,
   .project.featured {

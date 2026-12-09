@@ -46,6 +46,7 @@ export default function Home() {
           Maida Martins
         </a>
         <nav aria-label={lang === "pt" ? "Seções" : "Sections"}>
+          <a href="#about">{t.nav.about}</a>
           <a href="#work">{t.nav.work}</a>
           <a href="#projects">{t.nav.projects}</a>
           <a href="#path">{t.nav.path}</a>
@@ -74,6 +75,25 @@ export default function Home() {
             </div>
           </div>
           <StockChart lang={lang} />
+        </section>
+
+        <section className="block about" id="about">
+          <h2>{t.about.title}</h2>
+          <div className="about-grid">
+            <div className="about-text">
+              {t.about.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="about-off">
+              <h3>{t.about.offTitle}</h3>
+              <ul>
+                {t.about.off.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section className="block" id="work">
